@@ -1,10 +1,6 @@
 # foundry-block-explorers
 
-Bindings for Etherscan.io and other block explorer APIs.
-
-Originally part of [`ethers-rs`] as [`ethers-etherscan`](https://crates.io/crates/ethers-etherscan).
-
-[`ethers-rs`]: https://github.com/gakonst/ethers-rs
+Crates for interacting with explorer APIS.
 
 [![Build Status][actions-badge]][actions-url]
 [![Telegram chat][telegram-badge]][telegram-url]
@@ -14,23 +10,12 @@ Originally part of [`ethers-rs`] as [`ethers-etherscan`](https://crates.io/crate
 [telegram-badge]: https://img.shields.io/endpoint?color=neon&style=for-the-badge&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Ffoundry_rs
 [telegram-url]: https://t.me/foundry_rs
 
-## Examples
+## Overview
 
-```rust,no_run
-use alloy_chains::Chain;
-use foundry_block_explorers::Client;
+This repository contains the following crates:
 
-async fn foo() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new(Chain::mainnet(), "<your_api_key>")?;
-    // Or using environment variables
-    let client = Client::new_from_env(Chain::mainnet())?;
+- [`foundry-block-explorers`]: Bindings for etherscan.io API.
 
-    let address = "0xBB9bc244D798123fDe783fCc1C72d3Bb8C189413".parse()?;
-    let metadata = client.contract_source_code(address).await?;
-    assert_eq!(metadata.items[0].contract_name, "DAO");
-    Ok(())
-}
-```
 
 ## Supported Rust Versions
 
@@ -41,12 +26,22 @@ When updating this, also update:
 - .github/workflows/ci.yml
 -->
 
-Foundry will keep a rolling MSRV (minimum supported rust version) policy of **at
+We will keep a rolling MSRV (minimum supported rust version) policy of **at
 least** 6 months. When increasing the MSRV, the new Rust version must have been
 released at least six months ago. The current MSRV is 1.65.0.
 
 Note that the MSRV is not increased automatically, and only as part of a minor
 release.
+
+## Contributing
+
+Thanks for your help improving the project! We are so happy to have you! We have
+[a contributing guide](./CONTRIBUTING.md) to help you get involved in the
+Alloy project.
+
+Pull requests will not be merged unless CI passes, so please ensure that your
+contribution follows the linting rules and passes clippy.
+
 
 #### License
 
